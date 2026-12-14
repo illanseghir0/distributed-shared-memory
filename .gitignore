@@ -1,0 +1,11 @@
+*.o
+*~
+*.a
+Phase1/bin/
+Phase1/dsmexec
+Phase1/examples/*
+!Phase1/examples/*.c
+!Phase1/examples/Makefile
+Phase2/examples/*
+!Phase2/examples/*.c
+.DS_Store
