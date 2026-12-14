@@ -84,10 +84,13 @@ int spawn_local_procs(int num_procs, remote_proc_t proc_array[], int master_port
       int a = 0;
       ssh_argv[a++] = "ssh";
       ssh_argv[a++] = proc_array[proc_idx].machine;
-      asprintf(&ssh_argv[a++], "DSMEXEC_RANKNUM=%d", num_procs);
-      asprintf(&ssh_argv[a++], "DSMEXEC_RANKID=%d", proc_idx);
-      asprintf(&ssh_argv[a++],  "DSMEXEC_HOSTNAME=%s", dsmexec_host);
-      asprintf(&ssh_argv[a++],  "DSMEXEC_PORTNUM=%d", master_port);
+      if (asprintf(&ssh_argv[a++], "DSMEXEC_RANKNUM=%d", num_procs) < 0
+          || asprintf(&ssh_argv[a++], "DSMEXEC_RANKID=%d", proc_idx) < 0
+          || asprintf(&ssh_argv[a++], "DSMEXEC_HOSTNAME=%s", dsmexec_host) < 0
+          || asprintf(&ssh_argv[a++], "DSMEXEC_PORTNUM=%d", master_port) < 0) {
+        perror("asprintf");
+        exit(EXIT_FAILURE);
+      }
 
       for (int i = 2; i < argc; i++) {
         ssh_argv[a++] = argv[i];
